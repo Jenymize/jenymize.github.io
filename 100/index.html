@@ -1,0 +1,337 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="Блокнот 100 желаний"><meta property="og:description" content="подарок от jeny mize: напиши сто желаний, пока не закончатся «правильные»"><meta name="description" content="подарок от jeny mize: напиши сто желаний, пока не закончатся «правильные»"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Блокнот 100 желаний</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f7f1e7;--cream:#fffaf2;--ink:#2a1a17;--mute:#8a7768;--wine:#7a1f2b;--red:#b3342f;--gold:#c49a4c;--gold2:#e7cf98;--pine:#2f4b3c;--line:rgba(42,26,23,.12);
+--serif:"Cormorant Garamond",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--hand:"Caveat",cursive;--sans:"Manrope",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:55}
+.in{max-width:620px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{position:relative;padding-block:72px}
+.k{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+h2{font:300 46px/1 var(--serif);margin:14px 0 0;letter-spacing:-.01em;text-wrap:balance}
+h2 em{color:var(--wine)}
+.lead{margin:14px 0 0;color:var(--mute);max-width:32em}
+.note{font:500 25px/1.15 var(--hand);color:var(--wine);margin:14px 0 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.on{opacity:1;transform:none}
+.garland{position:relative;height:46px;overflow:hidden}
+.garland svg{position:absolute;left:0;top:0;width:100%;height:46px}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+/* hero notebook */
+.hero{padding-block:10px 40px;text-align:center;overflow:hidden}
+.book{position:relative;width:min(300px,82vw);margin:22px auto 0;aspect-ratio:3/3.7;background:repeating-linear-gradient(#fffaf2 0 33px,#e9dccb 33px 34px);background-position:0 52px;border-radius:6px 14px 14px 6px;box-shadow:0 26px 50px rgba(122,31,43,.2),inset 0 0 0 1px rgba(42,26,23,.06);transform:rotate(-2.5deg);text-align:left;padding:58px 18px 0 54px;overflow:hidden}
+.book::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:1.5px;background:rgba(179,52,47,.45)}
+.book::after{content:"мои 100 желаний";position:absolute;top:16px;left:54px;font:500 26px var(--hand);color:var(--wine)}
+.rings{position:absolute;left:-9px;top:18px;bottom:18px;display:flex;flex-direction:column;justify-content:space-between}
+.rings i{width:26px;height:11px;border-radius:99px;border:2.5px solid #b9a58a;border-left-color:transparent;background:linear-gradient(90deg,transparent 50%,rgba(0,0,0,.04))}
+.lines div{height:34px;font:500 20px/34px var(--hand);color:#3b2b55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:ln .5s var(--ease)}
+.lines b{font-weight:500;color:var(--gold);margin-right:6px}
+@keyframes ln{from{opacity:0;transform:translateX(-8px)}}
+.caret{display:inline-block;width:1.5px;height:20px;background:#3b2b55;vertical-align:-3px;margin-left:2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero h1{font:300 70px/.9 var(--serif);margin:34px 0 0;letter-spacing:-.02em}
+.hero h1 em{display:block;color:var(--wine);font-size:86px;line-height:.95}
+.hero .hand{font:500 27px var(--hand);color:var(--wine);margin:14px 0 0;transform:rotate(-2deg)}
+.pill{text-decoration:none;display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:15px 26px;border-radius:99px;background:var(--wine);color:var(--cream);font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 24px rgba(122,31,43,.25);transition:transform .3s var(--ease)}
+.pill:active{transform:scale(.97)}
+.pill.light{background:var(--cream);color:var(--wine);border:1px solid var(--line);box-shadow:none}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(231,207,152,.8)}70%{box-shadow:0 0 0 9px rgba(231,207,152,0)}100%{box-shadow:0 0 0 0 rgba(231,207,152,0)}}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;color:var(--wine);background:var(--cream);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.marq div{display:flex;gap:28px;width:max-content;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* how */
+.how{display:grid;gap:10px;margin-top:22px}
+.hw{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.hw b{font:300 44px/.9 var(--serif);color:var(--wine)}
+.hw p{margin:0;color:var(--mute);font-size:14.5px}
+.hw p strong{display:block;color:var(--ink);font:400 23px/1.1 var(--serif);margin-bottom:3px}
+/* rules */
+.rules{display:grid;gap:10px;margin-top:24px}
+.ru{display:block;width:100%;text-align:left;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:all .35s var(--ease)}
+.ru .t{display:flex;align-items:center;gap:14px}
+.ru .t b{font:300 36px/1 var(--serif);color:var(--gold);width:28px;flex:none}
+.ru .t span{font:400 24px/1.1 var(--serif);flex:1}
+.ru .t i{font-style:normal;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.ru .ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.ru .ex>div{overflow:hidden}
+.ru .ex p{margin:12px 0 0 42px;font:500 22px/1.15 var(--hand)}
+.ru .ex .no{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:1.5px}
+.ru .ex .yes{color:var(--pine)}
+.ru.open{background:#fff;box-shadow:0 12px 26px rgba(122,31,43,.1)}
+.ru.open .ex{grid-template-rows:1fr}
+.ru.open .t i{color:var(--wine)}
+/* counter */
+.cnt{display:flex;align-items:center;gap:18px;margin-top:26px}
+.ring{position:relative;width:118px;height:118px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:300 46px/1 var(--serif);color:var(--wine)}
+.ring small{position:absolute;left:0;right:0;bottom:24px;text-align:center;font:500 9px var(--mono);letter-spacing:.1em;color:var(--mute)}
+.cnt .note{margin:0;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:22px}
+.grid button{aspect-ratio:1;border-radius:7px;background:var(--cream);border:1px solid var(--line);font:500 9px var(--mono);color:var(--mute);transition:background .25s,color .25s,transform .25s}
+.grid button.f{background:var(--c);color:#fff;border-color:transparent}
+.grid button.m{border-color:var(--gold);border-width:1.5px}
+.grid button:active{transform:scale(.86)}
+.pm{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.pm button{padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:var(--cream);font:500 12px var(--mono);letter-spacing:.08em}
+.pm button.p{background:var(--wine);color:var(--cream);border-color:transparent}
+/* prompts */
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.ft{padding:8px 12px;border-radius:99px;background:color-mix(in srgb,var(--c) 10%,var(--cream));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);font:500 13px var(--sans);display:inline-flex;align-items:center;gap:7px;transition:all .25s var(--ease)}
+.ft i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ft.on{background:var(--c);color:#fff;border-color:transparent}.ft.on i{background:#fff}
+.qs{margin-top:16px;background:#fff;border-radius:18px;padding:8px 18px;box-shadow:0 12px 28px rgba(122,31,43,.08);border-left:4px solid var(--c)}
+.qs p{margin:0;padding:11px 0;font:500 23px/1.15 var(--hand);border-bottom:1px dashed var(--line);animation:ln .45s var(--ease) both}
+.qs p:last-child{border-bottom:0}
+.rnd{margin-top:22px;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:22px 18px;text-align:center}
+.rnd .q{font:400 28px/1.15 var(--serif);min-height:2.4em;display:grid;place-items:center;margin:8px 0 0;transition:opacity .25s,transform .25s}
+.rnd .q.sp{opacity:0;transform:translateY(10px) rotateX(60deg)}
+.rnd .pill{margin-top:16px}
+/* examples */
+.exb{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:10px;padding:13px 18px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 8%,var(--cream));font:500 14px var(--sans);color:var(--ink)}
+.exb i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px}
+.exs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.exs>div{overflow:hidden;background:repeating-linear-gradient(#fffaf2 0 33px,#e9dccb 33px 34px);border-radius:14px;padding:0 16px}
+.exs.open{grid-template-rows:1fr}
+.exs.open>div{margin-top:8px;padding:10px 16px 12px;box-shadow:0 10px 24px rgba(122,31,43,.08)}
+.exs p{margin:0;font:500 21px/34px var(--hand);color:#3b2b55}
+.exs p b{font-weight:500;color:var(--gold);margin-right:6px}
+.exs .eh{font:500 10px/34px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.exs .ef{color:var(--wine)}
+/* dream */
+.dream{margin-top:24px;background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:22px 16px;text-align:center}
+.dream .dt{margin:8px 0 0;font:300 40px/1 var(--serif)}.dream .dt em{color:var(--wine)}
+.dream .ds{margin:8px 0 0;color:var(--mute);font-size:14px}
+.pcs{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.pcb{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font:500 15px var(--sans);text-align:left;transition:all .25s var(--ease)}
+.pcb i{font-style:normal;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.pcb.on{background:var(--pine);color:var(--cream);border-color:transparent}.pcb.on i{color:var(--gold2)}
+.calc{margin:16px 0 0;font:400 21px/1.3 var(--serif);color:var(--ink)}
+.calc b{font-weight:500;color:var(--wine)}
+.adv{margin-top:18px;border-radius:22px;padding:20px 18px;background:#fff;border-left:4px solid var(--wine);box-shadow:0 12px 26px rgba(122,31,43,.08)}
+.adv p{margin:0}.adv .at{font:400 28px/1.1 var(--serif);margin-top:8px}.adv .at em{color:var(--wine)}
+.adv .as{color:var(--mute);margin-top:8px;font-size:15px}
+/* after */
+.st{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.stb{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--cream);border:1px solid var(--line);text-align:left;font:500 15px/1.35 var(--sans);transition:all .25s var(--ease)}
+.stb i{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--gold);display:grid;place-items:center;font-style:normal;font-size:13px;color:transparent;transition:all .25s}
+.stb small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
+.stb.on{background:#fff;box-shadow:0 8px 20px rgba(122,31,43,.1)}
+.stb.on i{background:var(--gold);color:#fff}
+.bridge{margin-top:18px;border-radius:22px;padding:22px 20px;background:radial-gradient(120% 90% at 50% 0%,#fffaf2,#f1e0cc);border:1px solid var(--line);text-align:center}
+.bridge p{margin:0}
+.bridge .t{font:400 30px/1.05 var(--serif)}.bridge .t em{color:var(--wine)}
+.bridge .s{color:var(--mute);margin-top:8px}
+/* result */
+.res{text-align:center}
+#out img{width:100%;max-width:330px;border-radius:18px;box-shadow:0 24px 60px rgba(122,31,43,.25);margin:26px auto 0;display:block}
+.tg{margin-top:34px;background:var(--cream);border-radius:22px;padding:24px 20px;border:1px solid var(--line)}
+.tg p{margin:0}
+.tg .t{font:400 30px/1.05 var(--serif)}
+.tg .t em{color:var(--wine)}
+.tg .s{color:var(--mute);margin-top:8px}
+.foot{text-align:center;color:var(--mute);padding-block:24px 60px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:400px){h2{font-size:40px}.hero h1{font-size:60px}.hero h1 em{font-size:74px}}
+@media(prefers-reduced-motion:reduce){.marq div,.grain,.bulb,.caret{animation:none}.rv{opacity:1;transform:none}}
+</style>
+<div class="grain"></div><canvas id="snow"></canvas>
+
+<div class="garland"><svg viewBox="0 0 400 46" preserveAspectRatio="none" id="gar"></svg></div>
+<header class="hero">
+ <div class="in k"><span>подарок от jeny mize</span><span>✦ 2027</span></div>
+ <div class="book"><div class="rings"></div><div class="lines" id="lines"></div></div>
+ <h1>блокнот<em>100 желаний</em></h1>
+ <p class="hand">пиши, пока не закончатся «правильные»</p>
+ <a class="pill" href="#how"><span class="dot"></span>начать</a>
+</header>
+<div class="marq"><div id="mq"></div></div>
+
+<section id="how" style="padding-block:56px 0"><div class="in">
+ <div class="k rv"><span>как это работает</span><span>3 шага</span></div>
+ <h2 class="rv">пишешь <em>у себя</em>, а здесь подсказки</h2>
+ <p class="lead rv">Практика простая: за один вечер написать сто желаний. Первые двадцать даются легко. Самое интересное начинается после пятидесяти, когда «правильные» заканчиваются и остаются твои.</p>
+ <div class="how">
+  <div class="hw rv"><b>1</b><p><strong>возьми блокнот</strong>Или открой заметки в телефоне. Выдели вечер, налей чай, выключи уведомления.</p></div>
+  <div class="hw rv"><b>2</b><p><strong>пиши по правилам</strong>Они ниже, их шесть. Если застряла, открывай подсказки по сферам.</p></div>
+  <div class="hw rv"><b>3</b><p><strong>отмечай здесь, сколько написала</strong>Нажимай на клеточки. На разных этапах я подскажу, что сейчас происходит, а в конце будет открытка.</p></div>
+ </div>
+</div></section>
+
+<section id="s0"><div class="in">
+ <div class="k rv"><span>01 / правила</span><span>нажми на каждое</span></div>
+ <h2 class="rv">шесть <em>правил</em></h2>
+ <p class="lead rv">Нажми на правило, и откроется пример: как писать не надо и как надо.</p>
+ <div class="rules" id="rules"></div>
+</div></section>
+
+<section id="s1"><div class="in">
+ <div class="k rv"><span>02 / сто клеточек</span><span>отмечай</span></div>
+ <h2 class="rv">сколько ты <em>уже написала?</em></h2>
+ <p class="lead rv">Нажми на номер последнего желания, которое записала, и клеточки до него закрасятся. Или прибавляй по одному.</p>
+ <div class="cnt"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(42,26,23,.08)" stroke-width="7"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#7a1f2b" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .6s var(--ease)"/></svg><b id="num">0</b><small>из 100</small></div><p class="note" id="stage"></p></div>
+ <div class="grid" id="grid"></div>
+ <div class="pm"><button data-d="-1">− одно</button><button class="p" data-d="1">+ одно желание</button></div>
+</div></section>
+
+<section id="s2"><div class="in">
+ <div class="k rv"><span>03 / подсказки</span><span>если застряла</span></div>
+ <h2 class="rv">не знаешь, <em>что писать?</em></h2>
+ <p class="lead rv">Выбери сферу, и появятся вопросы. Отвечай на них желаниями. Или жми «случайный вопрос».</p>
+ <div class="filt" id="filt"></div>
+ <div class="qs" id="qs"></div>
+ <button class="exb" id="exb"></button>
+ <div class="exs" id="exs"></div>
+ <div class="rnd rv"><div class="k" style="justify-content:center">случайный вопрос</div><p class="q" id="rq">нажми, и я спрошу</p><button class="pill" id="rb"><span class="dot"></span>спроси меня</button></div>
+</div></section>
+
+<section id="s3"><div class="in">
+ <div class="k rv"><span>04 / после ста</span><span>самое важное</span></div>
+ <h2 class="rv">список готов. <em>что дальше?</em></h2>
+ <p class="lead rv">Сто желаний сами по себе ничего не меняют. Меняет то, что ты с ними сделаешь. Отмечай, что уже сделала.</p>
+ <div class="st" id="after"></div>
+ <p class="note rv" style="text-align:center">желания работают, когда они на виду: ты их видишь и возвращаешься к ним</p>
+</div></section>
+
+<section id="s35"><div class="in">
+ <div class="k rv"><span>05 / чтобы сбылось</span><span>для продвинутых</span></div>
+ <h2 class="rv">посчитай, сколько <em>стоит мечта</em></h2>
+ <p class="lead rv">Пока у мечты нет цены, она остаётся мечтой. Когда разложишь её на частички и узнаешь, сколько стоит каждая, она превращается в план: понятно, сколько откладывать и с чего начать.</p>
+ <div class="dream rv"><p class="k" style="justify-content:center;color:var(--gold)">пример</p><p class="dt">поездка <em>в Париж</em></p><p class="ds">Нажимай на частички, когда узнаешь цену каждой</p><div class="pcs" id="pc"></div><p class="note" id="pcN" style="text-align:center;font-size:22px"></p>
+ <p class="calc">например, вся поездка стоит 1&nbsp;200&nbsp;€, а до неё 10 месяцев.<br>значит, откладываешь <b>120&nbsp;€ в месяц</b>, и мечта уже в пути.</p></div>
+ <div class="adv rv"><p class="k" style="color:var(--wine)">✦ вторая практика</p><p class="at">одно действие к каждому <em>из десяти главных</em></p><p class="as">Рядом с каждым желанием напиши, что ты сделаешь для него в этом месяце. Париж: посмотреть билеты на май. Пилатес: записаться на пробное занятие.</p></div>
+ <div class="bridge rv"><p class="k" style="justify-content:center;color:var(--gold)">следующий шаг</p><p class="t" style="margin-top:8px">собери из десяти <em>карту желаний</em></p><p class="s">Выбери картинки к своим главным желаниям и поставь карту на заставку телефона.</p><a class="pill" href="https://jenymize.github.io/karta2027/" target="_blank" rel="noopener"><span class="dot"></span>собрать карту</a></div>
+</div></section>
+
+<section class="res" id="s4"><div class="in">
+ <div class="k rv"><span>06 / открытка</span><span>сохрани</span></div>
+ <h2 class="rv">мои <em>100 желаний</em></h2>
+ <p class="lead rv" style="margin-inline:auto">Соберу открытку с твоим счётом. Сохрани её долгим нажатием и выложи в сторис, чтобы подруги тоже сели писать.</p>
+ <button class="pill" id="make" style="margin-top:22px"><span class="dot"></span>собрать открытку</button>
+ <div id="out"></div>
+ <div class="tg rv"><p class="k" style="color:var(--gold)">ещё больше подарков</p><p class="t" style="margin-top:8px">в моём <em>телеграме</em></p><p class="s">Там я выкладываю всё, что помогает начать год по-своему.</p><a class="pill" href="https://t.me/jenymize" target="_blank" rel="noopener"><span class="dot"></span>t.me/jenymize</a></div>
+</div></section>
+<p class="foot">блокнот 100 желаний · @jenymize</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const SP=[['здоровье','#b3342f'],['любовь','#c9677a'],['близкие','#d98a4e'],['работа','#7a1f2b'],['деньги','#c49a4c'],['путешествия','#2f4b3c'],['творчество','#7f6aa3'],['отдых и я','#6f93ad']];
+const EXS=[
+ ['просыпаюсь без будильника и с силами','хожу на пилатес два раза в неделю','пробегаю свои первые пять километров','сплю по восемь часов','еду на ретрит с йогой у моря','ем вкусно и без чувства вины','делаю массаж раз в месяц','легко поднимаюсь в гору пешком','прохожу чекап и спокойна за здоровье','люблю своё отражение в зеркале'],
+ ['встречаю рассвет вдвоём','еду на выходные в Париж с любимым','получаю цветы просто так','танцую с ним на кухне','мы говорим обо всём честно и спокойно','у нас свидание раз в неделю','отмечаем годовщину в горах','у нас свой ритуал по воскресеньям','чувствую себя любимой каждый день','путешествуем вдвоём две недели'],
+ ['вожу маму к морю','вижусь с родителями каждый месяц','собираю всех своих на большой ужин','еду с подругами на выходные','звоню бабушке каждое воскресенье','дарю папе поездку его мечты','у нас семейная традиция на Новый год','помогаю сестре с её мечтой','знакомлюсь с людьми, с которыми легко','праздную день рождения со всей семьёй'],
+ ['работаю из любой точки мира','веду проект, которым горжусь','выступаю на конференции','работаю с брендом мечты','поднимаю свою цену в два раза','у меня есть помощник','работаю четыре дня в неделю','запускаю свой продукт','учусь у человека, которым восхищаюсь','радуюсь понедельникам'],
+ ['у меня запас денег на год жизни','зарабатываю в полтора раза больше','откладываю каждый месяц легко','покупаю то, что нравится, не глядя на ценник','у меня есть свой инвестиционный счёт','закрываю все кредиты','дарю близким дорогие подарки','покупаю квартиру с большим окном','лечу бизнес-классом','оплачиваю родителям отпуск'],
+ ['вижу северное сияние в Норвегии','встречаю весну в Японии под сакурой','живу месяц в Италии','встречаю Новый год в Нью-Йорке','вижу Антарктиду своими глазами','еду на машине вдоль океана','сплю в домике над водой на Мальдивах','пью кофе в Риме на рассвете','открываю пять новых стран за год','плаваю с черепахами'],
+ ['рисую акварелью','пою на сцене хотя бы раз','снимаю свой короткий фильм','веду блог, который читают','пишу свою книгу','леплю посуду на гончарном круге','танцую сальсу','делаю фотосессию мечты','говорю по-итальянски','показываю свои работы на выставке'],
+ ['провожу день одна, и мне хорошо','читаю книгу в гамаке','хожу в спа без повода','провожу выходной без телефона','пеку круассаны дома','сплю в новой шёлковой пижаме','отдыхаю месяц без спешки','устраиваю свидание сама с собой','смотрю закат у моря','дарю себе цветы каждую неделю'],
+];
+const EX=EXS[0].flatMap((_,j)=>EXS.map(s=>s[j]));
+const RULES=[
+ ['пиши всё, что приходит в голову','думать над каждым по пять минут и вычёркивать «глупые»','пишу первое, что пришло, даже «съесть самый вкусный круассан в Париже»'],
+ ['и маленькие желания тоже','только большое: дом, миллион, свой бизнес','рядом стоят «новая пижама» и «дом у океана». маленькие тоже считаются'],
+ ['в настоящем времени','когда-нибудь хочу жить у моря','живу в доме у моря и просыпаюсь от шума волн'],
+ ['без частицы «не»','не уставать на работе','просыпаюсь с силами и с удовольствием иду на работу'],
+ ['конкретно','путешествовать','вижу северное сияние в Норвегии в феврале'],
+ ['про себя, а не про других','чтобы мама не болела','вожу маму в санаторий у моря'],
+]
+const Q=[
+ ['как ты хочешь просыпаться по утрам?','какой спорт хочется попробовать хотя бы раз?','что бы ты сделала, если бы тело было идеальным?','какой ретрит или процедуру давно хочешь?','какая еда делает тебя счастливой?'],
+ ['как выглядит идеальный обычный вечер вдвоём?','какое свидание ты хочешь, чтобы случилось?','что хочешь чувствовать рядом с человеком?','какие слова хочешь слышать чаще?','куда хочешь поехать вдвоём?'],
+ ['кого хочешь видеть чаще?','куда хочешь свозить родителей?','какую традицию хочешь начать со своими?','с кем хочешь познакомиться?','какой праздник хочешь устроить?'],
+ ['за что хочешь, чтобы тебя знали в работе?','с кем мечтаешь поработать?','какой навык хочешь освоить?','какой проект давно хочешь запустить?','как выглядит твой идеальный рабочий день?'],
+ ['сколько хочешь зарабатывать в месяц, если честно?','что купишь, когда перестанешь смотреть на ценник?','какая сумма в запасе дала бы тебе спокойствие?','кому хочешь помочь деньгами?','во что хочешь вложить?'],
+ ['какие три страны хочешь увидеть первыми?','какое чудо природы хочешь увидеть своими глазами?','где хочешь встретить следующий Новый год?','в каком городе хочешь пожить месяц?','в каком отеле мечтаешь остановиться?'],
+ ['чему мечтала научиться в детстве?','что хочешь создать своими руками?','что хочешь показать людям?','на какой мастер-класс давно хочешь сходить?','какую книгу, фильм или блог хочешь сделать?'],
+ ['как выглядит твой идеальный выходной?','что хочешь себе позволить без чувства вины?','где хочешь побыть совсем одна?','какой подарок хочешь сделать себе?','что хочешь перестать делать через силу?'],
+];
+const STAGES=[[0,'начни с самого простого: что хочется купить, съесть, увидеть'],[1,'сейчас пишутся лёгкие: вещи, поездки, мелочи. это разминка'],[20,'где-то здесь становится труднее. это нормально, пиши дальше'],[40,'пошли желания про чувства и людей. вот они и есть главные'],[60,'кажется, всё закончилось? открой подсказки ниже'],[80,'последние двадцать часто самые честные. ещё чуть-чуть'],[100,'сто! теперь перечитай список и отметь те, от которых ёкает ✦']];
+const AFTER=[['перечитай весь список','лучше вслух, когда никого нет рядом'],['отметь ✦ желания, от которых ёкает','не думай, просто отмечай'],['вычеркни чужие','всё, что ты написала «потому что так надо»'],['выбери десять главных','из них получится карта желаний'],['держи список на видном месте','перечитывай раз в месяц и отмечай, что сбылось']];
+const PIECES=['билеты туда и обратно','виза, если она нужна','жильё на пять ночей','еда, кофе и музеи','запас на мелочи и подарки'];
+const K='note100-v2'; let st={n:0,r:{},sp:0,a:{},ex:false,pc:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+// garland
+(()=>{let s='<path d="M0 6 Q 50 34 100 8 T 200 8 T 300 8 T 400 6" fill="none" stroke="#2f4b3c" stroke-width="1.2"/>';const cols=['#b3342f','#c49a4c','#2f4b3c','#e7cf98','#7a1f2b'];
+ for(let i=0;i<16;i++){const x=12+i*24.5, y=8+Math.abs(Math.sin((x/100)*Math.PI))*20; s+=`<circle class="bulb" cx="${x}" cy="${y+6}" r="4.2" fill="${cols[i%5]}" style="animation-delay:${(i*0.37)%2.4}s"/>`}
+ $('gar').innerHTML=s})();
+$('mq').innerHTML=Array(2).fill(['блокнот 100 желаний','как это работает','шесть правил','сто клеточек','подсказки','что дальше','сколько стоит мечта','открытка'].map(x=>`<span>${x}</span><span style="color:var(--gold)">✦</span>`).join('')).join('');
+// notebook lines
+document.querySelector('.rings').innerHTML='<i></i>'.repeat(8);
+(()=>{const L=$('lines');let n=0;const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const add=()=>{const i=n%EX.length;n++;const d=document.createElement('div');d.innerHTML=`<b>${(n-1)%100+1}.</b>`;L.appendChild(d);while(L.children.length>7)L.removeChild(L.firstChild);
+  const s=EX[i];let k=0;const cr=document.createElement('span');cr.className='caret';const tx=document.createTextNode('');d.append(tx,cr);
+  if(reduce){tx.data=s;cr.remove();return}
+  const ty=setInterval(()=>{tx.data=s.slice(0,++k);if(k>=s.length){clearInterval(ty);setTimeout(()=>cr.remove(),400)}},55)};
+ for(let i=0;i<3;i++){n++;const d=document.createElement('div');d.innerHTML=`<b>${n}.</b>${EX[i]}`;L.appendChild(d)}
+ setInterval(add,2400)})();
+// snow
+(()=>{const c=$('snow'),x=c.getContext('2d');let W,H,F=[],dp=devicePixelRatio||1;const rs=()=>{W=c.width=innerWidth*dp;H=c.height=innerHeight*dp;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'};rs();addEventListener('resize',rs);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+ const flake=(r)=>{x.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;x.moveTo(0,0);x.lineTo(Math.cos(a)*r,Math.sin(a)*r);const bx=Math.cos(a)*r*.55,by=Math.sin(a)*r*.55;x.moveTo(bx,by);x.lineTo(bx+Math.cos(a+.7)*r*.3,by+Math.sin(a+.7)*r*.3);x.moveTo(bx,by);x.lineTo(bx+Math.cos(a-.7)*r*.3,by+Math.sin(a-.7)*r*.3)}x.stroke()};
+ for(let i=0;i<26;i++)F.push({x:Math.random(),y:Math.random(),r:4+Math.random()*7,s:.25+Math.random()*.5,d:Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.02,g:Math.random()<.25});
+ const t=()=>{x.clearRect(0,0,W,H);F.forEach(f=>{f.y+=f.s/1000*2.2;f.d+=.012;f.rot+=f.vr;if(f.y>1.03){f.y=-.03;f.x=Math.random()}
+  x.save();x.translate((f.x+Math.sin(f.d)*.015)*W,f.y*H);x.rotate(f.rot);x.lineCap='round';
+  x.lineWidth=1.4*dp;x.shadowColor='rgba(122,31,43,.35)';x.shadowBlur=4*dp;x.strokeStyle=f.g?'rgba(196,154,76,.85)':'rgba(255,255,255,.98)';flake(f.r*dp);x.restore()});requestAnimationFrame(t)};t()})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// rules
+const drawRules=()=>{$('rules').innerHTML=RULES.map((r,i)=>`<button class="ru${st.r[i]?' open':''}" data-r="${i}" aria-expanded="${!!st.r[i]}"><div class="t"><b>${i+1}</b><span>${r[0]}</span><i>${st.r[i]?'пример ✓':'пример'}</i></div><div class="ex"><div><p class="no">${r[1]}</p><p class="yes">✦ ${r[2]}</p></div></div></button>`).join('')};
+// grid
+const colOf=i=>SP[Math.floor(i/12.5)][1];
+const stageOf=n=>STAGES.filter(s=>n>=s[0]).pop()[1];
+let lastStage='';
+const drawGrid=()=>{const n=st.n;$('grid').innerHTML=Array.from({length:100},(_,i)=>`<button class="${i<n?'f':''}${[19,49,99].includes(i)?' m':''}" style="--c:${colOf(i)}" data-g="${i+1}" aria-label="${i+1}">${i+1}</button>`).join('');
+ $('num').textContent=n;$('arc').style.strokeDashoffset=326.7*(1-n/100);const s=stageOf(n);if(s!==lastStage){$('stage').textContent=s;lastStage=s}};
+// prompts
+const drawEx=()=>{const s=SP[st.sp];$('exb').style.setProperty('--c',s[1]);$('exb').innerHTML=`<span>${st.ex?'скрыть примеры':'посмотреть 10 примеров желаний'}</span><i>${st.ex?'−':'+'}</i>`;$('exb').setAttribute('aria-expanded',st.ex);
+ $('exs').classList.toggle('open',st.ex);$('exs').innerHTML=`<div><p class="eh">${s[0]}: примеры</p>${EXS[st.sp].map((x,i)=>`<p><b>${i+1}.</b>${x}</p>`).join('')}<p class="ef">переписывай под себя ✦</p></div>`};
+const drawQ=()=>{$('filt').innerHTML=SP.map((s,i)=>`<button class="ft${st.sp===i?' on':''}" style="--c:${s[1]}" data-sp="${i}"><i></i>${s[0]}</button>`).join('');
+ $('qs').style.setProperty('--c',SP[st.sp][1]);$('qs').innerHTML=Q[st.sp].map((q,i)=>`<p style="animation-delay:${i*.06}s">${q}</p>`).join('')};
+// pieces
+const drawPc=()=>{const n=PIECES.filter((_,i)=>st.pc[i]).length;$('pc').innerHTML=PIECES.map((p,i)=>`<button class="pcb${st.pc[i]?' on':''}" data-pc="${i}"><span>${p}</span><i>${st.pc[i]?'цену узнала ✓':'узнать цену'}</i></button>`).join('');$('pcN').textContent=n===PIECES.length?'всё посчитано. теперь сложи и раздели на месяцы до поездки ✦':n?`посчитано ${n} из ${PIECES.length}`:''};
+// after
+const drawAfter=()=>{$('after').innerHTML=AFTER.map((a,i)=>`<button class="stb${st.a[i]?' on':''}" data-a="${i}"><i>✓</i><span>${a[0]}<small>${a[1]}</small></span></button>`).join('')};
+drawRules();drawGrid();drawQ();drawEx();drawAfter();drawPc();
+document.addEventListener('click',e=>{const t=e.target;let el;
+ if(el=t.closest('[data-r]')){const i=+el.dataset.r;st.r[i]=!st.r[i];save();el.classList.toggle('open',st.r[i]);el.setAttribute('aria-expanded',st.r[i]);el.querySelector('.t i').textContent=st.r[i]?'пример ✓':'пример';return}
+ if(el=t.closest('[data-g]')){const g=+el.dataset.g;st.n=st.n===g?g-1:g;save();drawGrid();return}
+ if(el=t.closest('[data-d]')){st.n=Math.max(0,Math.min(100,st.n+ +el.dataset.d));save();drawGrid();return}
+ if(el=t.closest('[data-sp]')){st.sp=+el.dataset.sp;save();drawQ();drawEx();return}
+ if(el=t.closest('#exb')){st.ex=!st.ex;save();drawEx();return}
+ if(el=t.closest('[data-pc]')){const i=+el.dataset.pc;st.pc[i]=!st.pc[i];save();drawPc();return}
+ if(el=t.closest('[data-a]')){const i=+el.dataset.a;st.a[i]=!st.a[i];save();el.classList.toggle('on',st.a[i]);return}
+});
+let lastQ=-1;
+$('rb').addEventListener('click',()=>{const all=Q.flatMap((q,i)=>q.map(x=>[i,x]));let k;do{k=Math.floor(Math.random()*all.length)}while(k===lastQ);lastQ=k;
+ const q=$('rq');q.classList.add('sp');setTimeout(()=>{q.innerHTML=`${all[k][1]}`;q.style.color=SP[all[k][0]][1];q.classList.remove('sp')},260);$('rb').lastChild.textContent='ещё вопрос'});
+// postcard
+const wrap=(x,t,cx,y,mw,lh)=>{const ws=t.split(' ');let line='';for(const w of ws){const tt=line?line+' '+w:w;if(x.measureText(tt).width>mw&&line){x.fillText(line,cx,y);y+=lh;line=w}else line=tt}if(line){x.fillText(line,cx,y);y+=lh}return y};
+$('make').addEventListener('click',async()=>{try{await document.fonts.ready}catch(e){}
+ const w=1080,h=1920,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fffaf2');g.addColorStop(1,'#f0dfcc');x.fillStyle=g;x.fillRect(0,0,w,h);
+ for(let i=0;i<110;i++){x.beginPath();x.arc(Math.random()*w,Math.random()*h,Math.random()*3+1,0,7);x.fillStyle=i%4?'rgba(255,255,255,.9)':'rgba(196,154,76,.35)';x.fill()}
+ const cols=['#b3342f','#c49a4c','#2f4b3c','#e7cf98','#7a1f2b'];x.strokeStyle='#2f4b3c';x.lineWidth=2;x.beginPath();x.moveTo(0,30);for(let i=0;i<=w;i+=10)x.lineTo(i,30+Math.abs(Math.sin(i/w*Math.PI*4))*46);x.stroke();
+ for(let i=0;i<22;i++){const px=25+i*49;x.beginPath();x.arc(px,46+Math.abs(Math.sin(px/w*Math.PI*4))*46,10,0,7);x.fillStyle=cols[i%5];x.fill()}
+ x.textAlign='center';x.fillStyle='#8a7768';x.font='500 26px "IBM Plex Mono",monospace';x.fillText('Б Л О К Н О Т   Ж Е Л А Н И Й',w/2,200);
+ x.fillStyle='#2a1a17';x.font='300 92px "Cormorant Garamond",serif';x.fillText('я написала',w/2,330);
+ const n=st.n;x.fillStyle='#7a1f2b';x.font='italic 300 330px "Cormorant Garamond",serif';x.fillText(String(n),w/2,610);
+ x.fillStyle='#2a1a17';x.font='italic 400 76px "Cormorant Garamond",serif';x.fillText(plural(n,'желание','желания','желаний')+(n<100?' из 100':''),w/2,790);
+ // dots grid 10x10
+ const cs=44,gp=12,gw=10*cs+9*gp,x0=(w-gw)/2,y0=880;
+ for(let i=0;i<100;i++){const r=Math.floor(i/10),cc=i%10;x.beginPath();x.roundRect?x.roundRect(x0+cc*(cs+gp),y0+r*(cs+gp),cs,cs,10):x.rect(x0+cc*(cs+gp),y0+r*(cs+gp),cs,cs);x.fillStyle=i<n?colOf(i):'rgba(42,26,23,.07)';x.fill()}
+ let y=y0+10*(cs+gp)+100;x.fillStyle='#7a1f2b';x.font='500 52px Caveat,cursive';y=wrap(x,stageOf(n),w/2,y,900,58)+30;
+ const done=AFTER.filter((_,i)=>st.a[i]).length;if(done){x.fillStyle='#8a7768';x.font='500 24px "IBM Plex Mono",monospace';x.fillText(`Ш А Г О В   П О С Л Е   С П И С К А :   ${done}   И З   ${AFTER.length}`,w/2,y+10)}
+ x.fillStyle='#8a7768';x.font='500 22px "IBM Plex Mono",monospace';x.fillText('блокнот 100 желаний · @jenymize',w/2,h-60);
+ const im=new Image();im.alt='Твоя открытка: блокнот 100 желаний';im.src=c.toDataURL('image/jpeg',.9);$('out').innerHTML='';$('out').appendChild(im);im.scrollIntoView({behavior:'smooth',block:'center'})});
+}
+</script>
+</body></html>
