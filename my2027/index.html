@@ -109,6 +109,7 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 3
 /* result */
 .res{text-align:center}
 #out img{width:100%;max-width:330px;border-radius:18px;box-shadow:0 24px 60px rgba(122,31,43,.25);margin:26px auto 0;display:block}
+.inapp{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--gold) 18%,var(--cream));border:1px solid var(--gold2);font:500 14px/1.4 var(--sans);color:var(--wine)}
 .acts2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #copyBox{display:block;width:100%;min-height:160px;margin-top:14px;border-radius:12px;border:1px solid var(--line);padding:12px;font:14px/1.5 var(--sans);background:var(--cream)}
 .tg{margin-top:34px;background:var(--cream);border-radius:22px;padding:24px 20px;border:1px solid var(--line)}
@@ -140,11 +141,12 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 3
 <section id="how" style="padding-block:56px 0"><div class="in">
  <div class="k mono rv"><span>как это работает</span><span>3 шага</span></div>
  <h2 class="rv">пиши <em>прямо здесь</em></h2>
- <p class="lead rv">Налей чай, выключи уведомления. Всё, что напишешь, остаётся только у тебя в телефоне и сохраняется само. Можно закрыть и вернуться завтра.</p>
+ <p class="lead rv">Налей чай, выключи уведомления. Всё, что напишешь, сохраняется само прямо в этом браузере. Можно закрыть и вернуться завтра, а в конце забрать всё одним PDF.</p>
+ <p class="inapp" hidden>✦ ты в браузере инстаграма, он может стереть ответы. нажми ⋯ вверху и выбери «открыть в браузере»</p>
  <div class="how">
   <div class="hw rv"><b>1</b><p><strong>опиши свой 2027</strong>Каким ты его видишь, как хочешь себя чувствовать и что будет в каждой сфере.</p></div>
   <div class="hw rv"><b>2</b><p><strong>ответь на честные вопросы</strong>По одному. Пиши первое, что приходит, без красивых слов.</p></div>
-  <div class="hw rv"><b>3</b><p><strong>забери открытку</strong>Соберу её из твоих ответов. Поставь на заставку или сохрани в заметки.</p></div>
+  <div class="hw rv"><b>3</b><p><strong>забери свой 2027</strong>PDF со всеми ответами и бинго, плюс открытка на заставку.</p></div>
  </div>
 </div></section>
 
@@ -223,13 +225,15 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 3
 <section class="res" id="s8"><div class="in">
  <div class="k mono rv"><span>08 / твой 2027</span><span>сохрани</span></div>
  <h2 class="rv">мой <em>2027</em></h2>
- <p class="lead rv" style="margin-inline:auto">Соберу открытку из того, что ты написала. Сохрани её долгим нажатием и поставь на экран блокировки, чтобы видеть свой год каждый день.</p>
- <div class="acts2"><button class="pill" id="make"><span class="dot"></span>собрать открытку</button><button class="pill light" id="copy">скопировать в заметки</button></div>
+ <p class="lead rv" style="margin-inline:auto">Соберу PDF со всем, что ты написала: видение, сферы, вопросы, бинго и письмо. Пустые места останутся линиями, их можно дописать от руки. Ещё есть открытка на заставку.</p>
+ <p class="inapp" hidden>✦ чтобы сохранить файл, открой страницу в Safari или Chrome: ⋯ вверху → «открыть в браузере»</p>
+ <div class="acts2"><button class="pill" id="pdf"><span class="dot"></span>скачать PDF</button><button class="pill light" id="make">собрать открытку</button><button class="pill light" id="copy">скопировать в заметки</button></div>
+ <p class="note" id="pdfN" style="text-align:center"></p>
  <div id="out"></div>
  <div class="tg rv"><p class="mono" style="color:var(--gold)">ещё подарки</p><p class="t" style="margin-top:8px">карта желаний и <em>100 желаний</em></p><p class="s">Все подарки собраны в моём телеграме.</p><a class="pill" href="https://t.me/jenymize" target="_blank" rel="noopener"><span class="dot"></span>t.me/jenymize</a></div>
 </div></section>
 <p class="foot mono">мой 2027 · @jenymize</p>
-<div class="bar" id="bar"><span id="barT"></span><a href="#s8">открытка ↓</a></div>
+<div class="bar" id="bar"><span id="barT"></span><a href="#s8">PDF ↓</a></div>
 
 <script>
 {
@@ -354,6 +358,84 @@ $('make').addEventListener('click',async()=>{try{await document.fonts.ready}catc
  if(y<760){x.fillStyle='#8a7768';x.font='500 46px Caveat,cursive';x.fillText('здесь будет твой год',w/2,760)}
  x.fillStyle='#8a7768';x.font='500 22px "IBM Plex Mono",monospace';x.fillText('мой 2027 · @jenymize',w/2,h-60);
  const im=new Image();im.alt='Открытка «мой 2027»';im.src=c.toDataURL('image/jpeg',.9);$('out').innerHTML='';$('out').appendChild(im);im.scrollIntoView({behavior:'smooth',block:'center'})});
+// pdf
+const PW=1240,PHH=1754,MG=120;
+const loadJs=src=>new Promise((r,j)=>{if(window.jspdf)return r();const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+const loadI=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+const sp_=t=>t.toUpperCase().split('').join('\u2009');
+async function buildPages(){
+ try{await document.fonts.ready}catch(e){}
+ const pages=[];let x,y;const INK='#2a1a17',MUTE='#8a7768',WINE='#7a1f2b',PINE='#2f4b3c';
+ const garland=yy=>{const cols=['#b3342f','#c49a4c','#2f4b3c','#e7cf98','#7a1f2b'];x.strokeStyle=PINE;x.lineWidth=2;x.beginPath();x.moveTo(40,yy);for(let i=40;i<=PW-40;i+=10)x.lineTo(i,yy+Math.abs(Math.sin((i-40)/(PW-80)*Math.PI*4))*40);x.stroke();
+  for(let i=0;i<24;i++){const px=60+i*(PW-120)/23;x.beginPath();x.arc(px,yy+14+Math.abs(Math.sin((px-40)/(PW-80)*Math.PI*4))*40,9,0,7);x.fillStyle=cols[i%5];x.fill()}};
+ const newPage=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PHH;x=c.getContext('2d');pages.push(c);
+  x.fillStyle='#fffaf2';x.fillRect(0,0,PW,PHH);x.strokeStyle='rgba(196,154,76,.5)';x.lineWidth=2;x.strokeRect(46,46,PW-92,PHH-92);
+  x.textAlign='center';x.fillStyle=MUTE;x.font='500 19px "IBM Plex Mono",monospace';x.fillText(sp_('мой 2027')+'  ·  @jenymize  ·  '+pages.length,PW/2,PHH-72);x.textAlign='left';y=MG};
+ const lines=(t,mw)=>{const out=[];String(t).split('\n').forEach(par=>{const ws=par.split(/\s+/).filter(Boolean);if(!ws.length){out.push('');return}let l='';ws.forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>mw&&l){out.push(l);l=w}else l=tt});out.push(l)});return out};
+ const need=h=>{if(y+h>PHH-MG-30)newPage()};
+ const label=(t,col=MUTE)=>{need(110);y+=34;x.fillStyle=col;x.font='500 21px "IBM Plex Mono",monospace';x.fillText(sp_(t),MG,y);y+=12};
+ const head=t=>{x.font='300 70px "Cormorant Garamond",serif';const L=lines(t,PW-2*MG);need(L.length*74+40);L.forEach(l=>{y+=70;x.fillStyle=INK;x.font='300 70px "Cormorant Garamond",serif';x.fillText(l,MG,y)});y+=26};
+ const q=t=>{x.font='400 38px "Cormorant Garamond",serif';const L=lines(t,PW-2*MG);need(L.length*44+90);L.forEach(l=>{y+=44;x.fillStyle=INK;x.font='400 38px "Cormorant Garamond",serif';x.fillText(l,MG,y)})};
+ const para=(t,font='500 42px Caveat,cursive',lh=50,col=INK)=>{x.font=font;const L=lines(t,PW-2*MG);L.forEach(l=>{need(lh);x.fillStyle=col;x.font=font;y+=lh;x.fillText(l,MG,y)});y+=14};
+ const blank=n=>{for(let i=0;i<n;i++){need(52);y+=52;x.strokeStyle='rgba(122,31,43,.2)';x.lineWidth=1.5;x.beginPath();x.moveTo(MG,y+6);x.lineTo(PW-MG,y+6);x.stroke()}y+=14};
+ const ans=(t,n)=>t?para(t):blank(n);
+ // cover
+ newPage();garland(70);x.textAlign='center';
+ const pics=[['p05',-6],['p24',4],['p13',-3]];
+ for(let i=0;i<3;i++){const im=await loadI(PH[pics[i][0]]);const cx=PW/2+(i-1)*300,cy=360;x.save();x.translate(cx,cy);x.rotate(pics[i][1]*Math.PI/180);x.shadowColor='rgba(122,31,43,.22)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle='#fff';x.fillRect(-120,-150,240,320);x.shadowColor='transparent';
+  if(im){const w=216,h=270,s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,-108,-138,w,h)}x.fillStyle='#b78a3e';x.beginPath();x.arc(0,-146,12,0,7);x.fill();x.restore()}
+ x.fillStyle=INK;x.font='300 96px "Cormorant Garamond",serif';x.fillText('мой',PW/2,640);
+ x.fillStyle=WINE;x.font='italic 300 270px "Cormorant Garamond",serif';x.fillText('2027',PW/2,860);
+ x.font='500 46px Caveat,cursive';x.fillText('план на год и каким я его вижу',PW/2,940);
+ y=1000;
+ if(val('word')){x.fillStyle=MUTE;x.font='500 21px "IBM Plex Mono",monospace';x.fillText(sp_('слово года'),PW/2,y+30);x.fillStyle=WINE;x.font='italic 400 80px "Cormorant Garamond",serif';x.fillText(val('word'),PW/2,y+110);y+=140}
+ const fs=st.f.map(i=>FEEL[i][0]);if(val('feel'))fs.push(val('feel'));
+ if(fs.length){x.fillStyle=MUTE;x.font='500 21px "IBM Plex Mono",monospace';x.fillText(sp_('хочу чувствовать'),PW/2,y+40);x.fillStyle=PINE;x.font='italic 400 50px "Cormorant Garamond",serif';
+  const L=lines(fs.join(' ✦ '),PW-2*MG);L.slice(0,4).forEach((l,i)=>x.fillText(l,PW/2,y+100+i*58));y+=100+Math.min(4,L.length)*58}
+ x.fillStyle=MUTE;x.font='500 34px Caveat,cursive';x.fillText('вернись к этим страницам 31 декабря 2027',PW/2,PHH-150);
+ x.textAlign='left';
+ // vision + feelings
+ newPage();label('01 / каким я его вижу',WINE);head('мой 2027 был таким…');ans(val('vision'),9);
+ label('02 / как я хочу себя чувствовать',WINE);
+ if(st.f.length)st.f.forEach(i=>para('✦ '+FEEL[i][0]+', '+FEEL[i][1],'italic 400 40px "Cormorant Garamond",serif',50,PINE));
+ if(val('feel'))para('✦ '+val('feel'),'italic 400 40px "Cormorant Garamond",serif',50,PINE);
+ if(!st.f.length&&!val('feel'))blank(4);
+ // spheres
+ newPage();label('03 / двенадцать сфер',WINE);head('что будет в каждой части жизни');
+ SPH.forEach((s,i)=>{label(s[0],s[1]);q(s[2]);ans(val('sp'+i),2)});
+ // questions
+ newPage();label('04 / честные вопросы',WINE);head('ответь себе');
+ QS.forEach((t,i)=>{label('вопрос '+(i+1));q(t);ans(val('q'+i),3)});
+ // bingo
+ newPage();label('05 / бинго 2027',WINE);head('маленькие моменты, из которых складывается год');
+ para('обводи то, что случилось. середина уже твоя','500 34px Caveat,cursive',40,MUTE);
+ const cw=(PW-2*MG)/5,ch=168;y+=20;const y0=y;
+ BG.forEach((b,i)=>{const cx=MG+(i%5)*cw,cy=y0+Math.floor(i/5)*ch;x.strokeStyle='rgba(47,75,60,.4)';x.lineWidth=1.5;x.strokeRect(cx,cy,cw,ch);
+  x.textAlign='center';
+  if(b===null){x.fillStyle=PINE;x.fillRect(cx+4,cy+4,cw-8,ch-8);x.fillStyle='#fffaf2';x.font='italic 400 36px "Cormorant Garamond",serif';x.fillText('сегодня',cx+cw/2,cy+ch/2-6);x.fillText('важно',cx+cw/2,cy+ch/2+32)}
+  else{x.font='500 23px Manrope,sans-serif';const L=lines(b,cw-24).slice(0,4);x.fillStyle=PINE;L.forEach((l,k)=>x.fillText(l,cx+cw/2,cy+ch/2-(L.length-1)*14+k*28+8));
+   if(st.b.includes(i)){x.strokeStyle=WINE;x.lineWidth=3.5;x.beginPath();x.ellipse(cx+cw/2,cy+ch/2,cw/2-14,ch/2-16,-.12,0,7);x.stroke()}}
+  x.textAlign='left'});
+ y=y0+5*ch+20;
+ // letter
+ label('07 / письмо',WINE);head('дорогой 2027,');ans(val('letter'),10);
+ // closing
+ need(140);y+=60;x.textAlign='center';x.fillStyle=WINE;x.font='500 40px Caveat,cursive';x.fillText('когда это случится, заметь это ✦',PW/2,y);x.textAlign='left';
+ return pages}
+let pdfBlob=null;
+const isApp=/Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+$('pdf').addEventListener('click',async()=>{const b=$('pdf');
+ if(pdfBlob){const file=new File([pdfBlob],'мой-2027.pdf',{type:'application/pdf'});
+  if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'мой 2027'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob);a.download='мой-2027.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);return}
+ b.textContent='собираю…';b.disabled=true;
+ try{await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');const pages=await buildPages();
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});pages.forEach((c,i)=>{if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.85),'JPEG',0,0,210,297)});
+  pdfBlob=pdf.output('blob');b.innerHTML='<span class="dot"></span>сохранить PDF ↓';$('pdfN').textContent=`готово: ${pages.length} ${plural(pages.length,'страница','страницы','страниц')}. нажми ещё раз, чтобы сохранить`;
+ }catch(e){b.textContent='скачать PDF';$('pdfN').textContent='не получилось собрать, попробуй ещё раз или открой страницу в Safari или Chrome'}
+ b.disabled=false});
+document.addEventListener('input',()=>{if(pdfBlob){pdfBlob=null;$('pdf').innerHTML='<span class="dot"></span>скачать PDF';$('pdfN').textContent=''}});
+if(isApp)document.querySelectorAll('.inapp').forEach(e=>e.hidden=false);
 }
 </script>
 </body></html>
