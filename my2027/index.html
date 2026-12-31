@@ -91,7 +91,7 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 3
 .qbig{font:400 31px/1.08 var(--serif);margin:2px 0 12px;text-wrap:balance}
 /* bingo */
 .bingo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:22px;background:var(--cream);padding:8px;border-radius:14px;border:1px solid var(--line)}
-.bc{aspect-ratio:1;display:grid;place-items:center;padding:4px;border-radius:8px;border:1px solid rgba(47,75,60,.25);font:500 11.5px/1.15 var(--sans);color:var(--pine);text-align:center;position:relative;overflow:hidden;transition:all .3s var(--ease)}
+.bc{min-height:76px;display:grid;place-items:center;padding:5px 3px;hyphens:auto;overflow-wrap:anywhere;border-radius:8px;border:1px solid rgba(47,75,60,.25);font:500 11px/1.15 var(--sans);color:var(--pine);text-align:center;position:relative;overflow:hidden;transition:all .3s var(--ease)}
 .bc.free{background:var(--pine);color:var(--cream);font:italic 400 15px/1 var(--serif)}
 .bc.on{background:color-mix(in srgb,var(--gold) 22%,var(--cream));border-color:var(--gold)}
 .bc.on::after{content:"";position:absolute;inset:14%;border:2px solid var(--wine);border-radius:50%;transform:rotate(-8deg);opacity:.75}
@@ -122,7 +122,7 @@ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 3
 .bar.show{transform:translate(-50%,0)}
 .bar span{font:500 12px var(--mono);letter-spacing:.08em}
 .bar a{text-decoration:none;background:var(--gold2);color:var(--ink);padding:9px 14px;border-radius:99px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:400px){h2{font-size:40px}.hero h1{font-size:80px}.bc{font-size:10px}.qbig{font-size:28px}}
+@media(max-width:400px){h2{font-size:40px}.hero h1{font-size:80px}.bc{font-size:10.5px}.qbig{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.pol,.marq div,.grain,.bulb,.dot{animation:none}.rv{opacity:1;transform:none}}
 </style>
 <div class="grain"></div><canvas id="snow"></canvas>
@@ -248,7 +248,7 @@ const SPH=[['тело','#b3342f','как я хочу чувствовать се
  ['привычки','#4f6b78','что я делаю каждый день?','каждое утро я…'],
  ['радость','#a3522f','от чего я забываю про время?','я забываю про время, когда…']];
 const QS=['какая цель пугает тебя в хорошем смысле?','кем тебе нужно стать, чтобы это случилось?','какая привычка тебя туда приведёт?','что ты больше не будешь терпеть?','какое сомнение ты оставляешь в 2026?','что бы ты попробовала, если бы страх замолчал?','что ты готова получить?','что для тебя значит изобилие?','какие отношения ты хочешь растить?','как ты будешь праздновать маленькие победы?'];
-const BG=['посмотреть на звёзды там, где совсем темно','потанцевать на кухне','сделать то, что страшно','довести цель до конца за 90 дней','отправить настоящее письмо','отдыхать без чувства вины','сфотографировать обычный день','блины на ужин','принять комплимент и не спорить','начать, не дожидаясь готовности','поехать куда-то без карты','отпраздновать маленькую победу вслух',null,'встретить рассвет','сказать «нет» и не объяснять','вести дневник 30 дней','подбодрить себя у зеркала','поблагодарить того, кого никто не благодарит','поехать туда, где ещё не была','петь в машине с открытыми окнами','расспросить кого-то о детстве','ночь под открытым небом','научиться чему-то просто так','сдержать обещание себе','смеяться до слёз'];
+const BG=['звёзды там, где совсем темно','танцы на кухне','сделать страшное','цель за 90 дней','бумажное письмо','отдых без вины','фото обычного дня','блины на ужин','принять комплимент','начать до готовности','поездка без карты','отметить маленькую победу',null,'встретить рассвет','«нет» без объяснений','дневник 30 дней','похвалить себя у зеркала','спасибо тому, кого не благодарят','место, где ещё не была','петь с открытыми окнами','расспросить о детстве','ночь под открытым небом','научиться просто так','сдержать обещание себе','смеяться до слёз'];
 const WORDS=['спокойствие','смелость','лёгкость','рост','свобода','дом','здоровье','радость','проявленность','любовь','фокус','изобилие'];
 const K='my2027-v1';let st={t:{},f:[],b:[],q:0,sp:0};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
@@ -345,12 +345,12 @@ $('make').addEventListener('click',async()=>{try{await document.fonts.ready}catc
  x.fillStyle='#7a1f2b';x.font='italic 300 210px "Cormorant Garamond",serif';x.fillText('2027',w/2,410);
  let y=545;
  if(val('word')){lbl(x,'слово года',y);y+=82;x.fillStyle='#7a1f2b';x.font='italic 400 76px "Cormorant Garamond",serif';x.fillText(val('word'),w/2,y);y+=70}
- if(val('vision')){lbl(x,'каким я его вижу',y+20);y+=86;x.fillStyle='#2a1a17';x.font='500 44px Caveat,cursive';y=wrap(x,val('vision'),w/2,y,900,50,5)+20}
+ if(val('vision')){lbl(x,'каким я его вижу',y+20);y+=86;x.fillStyle='#2a1a17';x.font='500 56px Caveat,cursive';y=wrap(x,val('vision'),w/2,y,920,60,5)+20}
  const fs=st.f.map(i=>FEEL[i][0]);if(val('feel'))fs.push(val('feel'));
- if(fs.length){lbl(x,'хочу чувствовать',y+16);y+=82;x.fillStyle='#2f4b3c';x.font='italic 400 50px "Cormorant Garamond",serif';y=wrap(x,fs.join(' ✦ '),w/2,y,940,58,3)+20}
+ if(fs.length){lbl(x,'хочу чувствовать',y+16);y+=82;x.fillStyle='#2f4b3c';x.font='italic 400 58px "Cormorant Garamond",serif';y=wrap(x,fs.join(' ✦ '),w/2,y,940,64,3)+20}
  const sp=SPH.map((s,i)=>val('sp'+i)?[s[0],val('sp'+i),s[1]]:null).filter(Boolean);
  if(sp.length&&y<1620){lbl(x,'в 2027 у меня',y+16);y+=74;
-  for(const s of sp){if(y>1700)break;x.fillStyle=s[2];x.font='500 22px "IBM Plex Mono",monospace';x.fillText(s[0].toUpperCase(),w/2,y);y+=46;x.fillStyle='#2a1a17';x.font='500 40px Caveat,cursive';y=wrap(x,s[1],w/2,y,900,44,2)+14}}
+  for(const s of sp){if(y>1700)break;x.fillStyle=s[2];x.font='500 22px "IBM Plex Mono",monospace';x.fillText(s[0].toUpperCase(),w/2,y);y+=46;x.fillStyle='#2a1a17';x.font='500 50px Caveat,cursive';y=wrap(x,s[1],w/2,y,920,54,2)+16}}
  if(y<760){x.fillStyle='#8a7768';x.font='500 46px Caveat,cursive';x.fillText('здесь будет твой год',w/2,760)}
  x.fillStyle='#8a7768';x.font='500 22px "IBM Plex Mono",monospace';x.fillText('мой 2027 · @jenymize',w/2,h-60);
  const im=new Image();im.alt='Открытка «мой 2027»';im.src=c.toDataURL('image/jpeg',.9);$('out').innerHTML='';$('out').appendChild(im);im.scrollIntoView({behavior:'smooth',block:'center'})});
