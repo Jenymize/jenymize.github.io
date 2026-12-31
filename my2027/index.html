@@ -386,8 +386,8 @@ async function buildPages(){
   if(im){const w=216,h=270,s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,-108,-138,w,h)}x.fillStyle='#b78a3e';x.beginPath();x.arc(0,-146,12,0,7);x.fill();x.restore()}
  x.fillStyle=INK;x.font='300 96px "Cormorant Garamond",serif';x.fillText('мой',PW/2,640);
  x.fillStyle=WINE;x.font='italic 300 270px "Cormorant Garamond",serif';x.fillText('2027',PW/2,860);
- x.font='500 46px Caveat,cursive';x.fillText('план на год и каким я его вижу',PW/2,940);
- y=1000;
+ x.font='500 46px Caveat,cursive';x.fillText('план на год и каким я его вижу',PW/2,1000);
+ y=1050;
  if(val('word')){x.fillStyle=MUTE;x.font='500 21px "IBM Plex Mono",monospace';x.fillText(sp_('слово года'),PW/2,y+30);x.fillStyle=WINE;x.font='italic 400 80px "Cormorant Garamond",serif';x.fillText(val('word'),PW/2,y+110);y+=140}
  const fs=st.f.map(i=>FEEL[i][0]);if(val('feel'))fs.push(val('feel'));
  if(fs.length){x.fillStyle=MUTE;x.font='500 21px "IBM Plex Mono",monospace';x.fillText(sp_('хочу чувствовать'),PW/2,y+40);x.fillStyle=PINE;x.font='italic 400 50px "Cormorant Garamond",serif';
@@ -395,7 +395,7 @@ async function buildPages(){
  x.fillStyle=MUTE;x.font='500 34px Caveat,cursive';x.fillText('вернись к этим страницам 31 декабря 2027',PW/2,PHH-150);
  x.textAlign='left';
  // vision + feelings
- newPage();label('01 / каким я его вижу',WINE);head('мой 2027 был таким…');ans(val('vision'),9);
+ newPage();label('01 / каким я его вижу',WINE);head('мой 2027 был таким…');if(val('vision')){para(val('vision'));blank(3)}else blank(10);
  label('02 / как я хочу себя чувствовать',WINE);
  if(st.f.length)st.f.forEach(i=>para('✦ '+FEEL[i][0]+', '+FEEL[i][1],'italic 400 40px "Cormorant Garamond",serif',50,PINE));
  if(val('feel'))para('✦ '+val('feel'),'italic 400 40px "Cormorant Garamond",serif',50,PINE);
@@ -418,7 +418,7 @@ async function buildPages(){
   x.textAlign='left'});
  y=y0+5*ch+20;
  // letter
- label('07 / письмо',WINE);head('дорогой 2027,');ans(val('letter'),10);
+ newPage();label('07 / письмо',WINE);head('дорогой 2027,');if(val('letter')){para(val('letter'));blank(4)}else blank(14);
  // closing
  need(140);y+=60;x.textAlign='center';x.fillStyle=WINE;x.font='500 40px Caveat,cursive';x.fillText('когда это случится, заметь это ✦',PW/2,y);x.textAlign='left';
  return pages}
